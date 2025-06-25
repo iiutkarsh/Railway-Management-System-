@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Reservation System</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 50px auto;
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .menu {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+    }
+
+    button:hover {
+        background-color: #45a049;
+    }
+
+    .form {
+        display: none;
+        margin-top: 20px;
+    }
+
+    .form input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .form button {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        background-color: #008CBA;
+        color: white;
+        border: none;
+        border-radius: 4px;
+    }
+
+    .form button:hover {
+        background-color: #007B9E;
+    }
+
+    .error-message {
+        color: red;
+        text-align: center;
+        font-size: 14px;
+        margin-top: 10px;
+    }
+
+    #signInForm, #signUpForm, #deleteAccountForm {
+        display: none;
+    }
+
+    </style>
+    <script>
+    function showSignIn() {
+        hideAllForms();
+        document.getElementById('signInForm').style.display = 'block';
+    }
+
+    function showSignUp() {
+        hideAllForms();
+        document.getElementById('signUpForm').style.display = 'block';
+    }
+
+    function showDeleteAccount() {
+        hideAllForms();
+        document.getElementById('deleteAccountForm').style.display = 'block';
+    }
+
+    function hideAllForms() {
+        document.getElementById('signInForm').style.display = 'none';
+        document.getElementById('signUpForm').style.display = 'none';
+        document.getElementById('deleteAccountForm').style.display = 'none';
+    }
+
+    function signIn() {
+        let username = document.getElementById('username').value;
+        let password = document.getElementById('password').value;
+
+        // For simplicity, simulating a login process
+        if (username === "admin" && password === "password123") {
+            alert("Login successful!");
+        } else {
+            document.getElementById('signInError').textContent = "Incorrect username or password.";
+        }
+    }
+
+    function signUp() {
+        let newUsername = document.getElementById('newUsername').value;
+        let newPassword = document.getElementById('newPassword').value;
+        let firstName = document.getElementById('firstName').value;
+        let lastName = document.getElementById('lastName').value;
+        let phone = document.getElementById('phone').value;
+        let dob = document.getElementById('dob').value;
+        let age = document.getElementById('age').value;
+
+        // Simple validation and user creation simulation
+        if (newUsername && newPassword && firstName && lastName && phone && dob && age) {
+            alert("Account created successfully!");
+        } else {
+            document.getElementById('signUpError').textContent = "Please fill out all fields.";
+        }
+    }
+
+    function deleteAccount() {
+        let username = document.getElementById('deleteUsername').value;
+        let password = document.getElementById('deletePassword').value;
+
+        // Simple simulation of account deletion
+        if (username === "admin" && password === "password123") {
+            alert("Account deleted successfully!");
+        } else {
+            document.getElementById('deleteError').textContent = "Incorrect username or password.";
+        }
+    }
+
+    function exitSystem() {
+        alert("Thank you for using the Railway Reservation System. Goodbye!");
+    }
+    function signIn() {
+        let username = document.getElementById('username').value;
+        let password = document.getElementById('password').value;
+
+        fetch('http://127.0.0.1:5000/api/signin', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message) {
+                alert(data.message); // Login successful
+            } else {
+                document.getElementById('signInError').textContent = data.error; // Show error message
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+    }
+
+    function signUp() {
+        let newUsername = document.getElementById('newUsername').value;
+        let newPassword = document.getElementById('newPassword').value;
+        let firstName = document.getElementById('firstName').value;
+        let lastName = document.getElementById('lastName').value;
+        let phone = document.getElementById('phone').value;
+        let dob = document.getElementById('dob').value;
+        let age = document.getElementById('age').value;
+
+        fetch('http://127.0.0.1:5000/api/signup', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                username: newUsername,
+                password: newPassword,
+                first_name: firstName,
+                last_name: lastName,
+                phone: phone,
+                dob: dob,
+                age: age
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message) {
+                alert(data.message); // Account created successfully
+            } else {
+                document.getElementById('signUpError').textContent = data.error; // Show error message
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+    }
+
+    function deleteAccount() {
+        let username = document.getElementById('deleteUsername').value;
+        let password = document.getElementById('deletePassword').value;
+
+        fetch('http://127.0.0.1:5000/api/delete_account', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message) {
+                alert(data.message); // Account deleted successfully
+            } else {
+                document.getElementById('deleteError').textContent = data.error; // Show error message
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+    }
+
+
+    </script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Welcome to the Railway Reservation System</h1>
+
+    <div class="menu">
+        <button onclick="showSignIn()">Sign In</button>
+        <button onclick="showSignUp()">Sign Up</button>
+        <button onclick="showDeleteAccount()">Delete Account</button>
+        <button onclick="exitSystem()">Exit</button>
+    </div>
+
+    <!-- Sign In Form -->
+    <div id="signInForm" class="form">
+        <h2>Sign In</h2>
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button onclick="signIn()">Sign In</button>
+        <p id="signInError" class="error-message"></p>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div id="signUpForm" class="form">
+        <h2>Sign Up</h2>
+        <input type="text" id="newUsername" placeholder="Username" required>
+        <input type="password" id="newPassword" placeholder="Password" required>
+        <input type="text" id="firstName" placeholder="First Name" required>
+        <input type="text" id="lastName" placeholder="Last Name" required>
+        <input type="text" id="phone" placeholder="Phone Number" required>
+        <input type="text" id="dob" placeholder="Date of Birth (YYYY-MM-DD)" required>
+        <input type="number" id="age" placeholder="Age" required>
+        <button onclick="signUp()">Sign Up</button>
+        <p id="signUpError" class="error-message"></p>
+    </div>
+
+    <!-- Delete Account Form -->
+    <div id="deleteAccountForm" class="form">
+        <h2>Delete Account</h2>
+        <input type="text" id="deleteUsername" placeholder="Username" required>
+        <input type="password" id="deletePassword" placeholder="Password" required>
+        <button onclick="deleteAccount()">Delete Account</button>
+        <p id="deleteError" class="error-message"></p>
+    </div>
+
+</div>
+
+
+</body>
+</html>
